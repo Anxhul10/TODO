@@ -9,6 +9,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.example.todo.ui.theme.TodoTheme
 
 class MainActivity : ComponentActivity() {
@@ -28,7 +30,13 @@ class MainActivity : ComponentActivity() {
                 taskList.add(task)
             }
             Log.d("MainActivity", task)
-            Log.d("MainActivity", "button is hit")        }
+            Log.d("MainActivity", "button is hit")
+        }
+        val customAdapter = CustomAdapter(taskList)
+
+        val recyclerView: RecyclerView = findViewById(R.id.my_recycler_view)
+        recyclerView.layoutManager = LinearLayoutManager(this)
+        recyclerView.adapter = customAdapter
     }
     private fun removeTask(task: String) {
         val pos = taskList.indexOf(task)
