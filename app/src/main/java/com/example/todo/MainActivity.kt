@@ -14,6 +14,8 @@ import com.example.todo.ui.theme.TodoTheme
 class MainActivity : ComponentActivity() {
     private lateinit var buttonId: Button // add button
     private lateinit var textBoxId: EditText // id of text box
+    private val taskList = mutableListOf<String>()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
@@ -22,7 +24,16 @@ class MainActivity : ComponentActivity() {
 
         buttonId.setOnClickListener {
             val task = textBoxId.text.toString()
+            if(task.isNotEmpty()) {
+                taskList.add(task)
+            }
             Log.d("MainActivity", task)
             Log.d("MainActivity", "button is hit")        }
+    }
+    private fun removeTask(task: String) {
+        val pos = taskList.indexOf(task)
+        if(pos >= 0) {
+            taskList.removeAt(pos)
+        }
     }
 }
